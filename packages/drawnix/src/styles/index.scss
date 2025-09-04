@@ -18,7 +18,7 @@
     .draw-toolbar {
         cursor: default;
         position: absolute;
-        top: 36px;
+        top: 24px;
         left: 50%;
         transform: translateX(-50%);
         @include isMobile {
@@ -28,8 +28,8 @@
     .zoom-toolbar {
         cursor: default;
         position: absolute;
-        top: 36px;
-        right: 36px;
+        top: 24px;
+        right: 24px;
         @include isMobile {
             display: none;
         }
@@ -59,8 +59,8 @@
     }
     .app-toolbar {
         position: absolute;
-        top: 36px;
-        left: 36px;
+        top: 24px;
+        left: 24px;
         @include isMobile {
             bottom: 20px;
             top: auto;
@@ -78,8 +78,8 @@
     }
     .theme-toolbar {
         position: absolute;
-        bottom: 36px;
-        right: 36px;
+        bottom: 24px;
+        right: 24px;
         @include isMobile {
             display: none;
         }

@@ -43,6 +43,8 @@ import { NO_COLOR } from '../../../constants/color';
 import { Freehand } from '../../../plugins/freehand/type';
 import { PopupLinkButton } from './link-button';
 import { ArrowMarkButton } from './arrow-mark-button';
+import { LayerMoveButton } from './layer-move-button';
+import './layer-move-button.scss';
 
 export const PopupToolbar = () => {
   const board = useBoard();
@@ -246,6 +248,11 @@ export const PopupToolbar = () => {
                 />
               </>
             )}
+            <LayerMoveButton
+              board={board}
+              key={6}
+              title={t('popupToolbar.moveToLayer')}
+            />
           </Stack.Row>
         </Island>
       )}

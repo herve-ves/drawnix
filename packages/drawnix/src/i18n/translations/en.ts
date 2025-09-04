@@ -116,6 +116,7 @@ const enTranslations: Translations = {
   'popupToolbar.fontColor': 'Font Color',
   'popupToolbar.link': 'Insert Link',
   'popupToolbar.stroke': 'Stroke',
+  'popupToolbar.moveToLayer': 'Move to Layer',
 
   // Text placeholders
   'textPlaceholders.link': 'Link',

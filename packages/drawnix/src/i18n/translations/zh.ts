@@ -117,6 +117,7 @@ const zhTranslations: Translations = {
   'popupToolbar.fontColor': '字体颜色',
   'popupToolbar.link': '链接',
   'popupToolbar.stroke': '边框',
+  'popupToolbar.moveToLayer': '移动到图层',
   
   // Text placeholders
   'textPlaceholders.link': '链接',

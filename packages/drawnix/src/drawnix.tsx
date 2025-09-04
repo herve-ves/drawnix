@@ -38,6 +38,9 @@ import { CleanConfirm } from './components/clean-confirm/clean-confirm';
 import { buildTextLinkPlugin } from './plugins/with-text-link';
 import { LinkPopup } from './components/popup/link-popup/link-popup';
 import { useI18n, I18nProvider } from './i18n';
+import { LayerProvider } from './hooks/use-layers';
+import { LayerPanel } from './components/layer-panel/layer-panel';
+import { withLayers } from './plugins/with-layers';
 
 export type DrawnixProps = {
   value: PlaitElement[];
@@ -95,6 +98,7 @@ export const Drawnix: React.FC<DrawnixProps> = ({
   };
 
   const plugins: PlaitPlugin[] = [
+    withLayers,
     withDraw,
     withGroup,
     withMind,
@@ -110,45 +114,48 @@ export const Drawnix: React.FC<DrawnixProps> = ({
 
   return (
     <I18nProvider>
-      <DrawnixContext.Provider value={{ appState, setAppState }}>
-        <div
-          className={classNames('drawnix', {
-            'drawnix--mobile': appState.isMobile,
-          })}
-          ref={containerRef}
-        >
-          <Wrapper
-            value={value}
-            viewport={viewport}
-            theme={theme}
-            options={options}
-            plugins={plugins}
-            onChange={(data: BoardChangeData) => {
-              onChange && onChange(data);
-            }}
-            onSelectionChange={onSelectionChange}
-            onViewportChange={onViewportChange}
-            onThemeChange={onThemeChange}
-            onValueChange={onValueChange}
+      <LayerProvider initialElements={value}>
+        <DrawnixContext.Provider value={{ appState, setAppState }}>
+          <div
+            className={classNames('drawnix', {
+              'drawnix--mobile': appState.isMobile,
+            })}
+            ref={containerRef}
           >
-            <Board
-              afterInit={(board) => {
-                setBoard(board as DrawnixBoard);
-                afterInit && afterInit(board);
+            <Wrapper
+              value={value}
+              viewport={viewport}
+              theme={theme}
+              options={options}
+              plugins={plugins}
+              onChange={(data: BoardChangeData) => {
+                onChange && onChange(data);
               }}
-            ></Board>
-            <AppToolbar></AppToolbar>
-            <CreationToolbar></CreationToolbar>
-            <ZoomToolbar></ZoomToolbar>
-            <ThemeToolbar></ThemeToolbar>
-            <PopupToolbar></PopupToolbar>
-            <LinkPopup></LinkPopup>
-            <ClosePencilToolbar></ClosePencilToolbar>
-            <TTDDialog container={containerRef.current}></TTDDialog>
-            <CleanConfirm container={containerRef.current}></CleanConfirm>
-          </Wrapper>
-        </div>
-      </DrawnixContext.Provider>
+              onSelectionChange={onSelectionChange}
+              onViewportChange={onViewportChange}
+              onThemeChange={onThemeChange}
+              onValueChange={onValueChange}
+            >
+              <Board
+                afterInit={(board) => {
+                  setBoard(board as DrawnixBoard);
+                  afterInit && afterInit(board);
+                }}
+              ></Board>
+              <LayerPanel />
+              <AppToolbar></AppToolbar>
+              <CreationToolbar></CreationToolbar>
+              <ZoomToolbar></ZoomToolbar>
+              <ThemeToolbar></ThemeToolbar>
+              <PopupToolbar></PopupToolbar>
+              <LinkPopup></LinkPopup>
+              <ClosePencilToolbar></ClosePencilToolbar>
+              <TTDDialog container={containerRef.current}></TTDDialog>
+              <CleanConfirm container={containerRef.current}></CleanConfirm>
+            </Wrapper>
+          </div>
+        </DrawnixContext.Provider>
+      </LayerProvider>
     </I18nProvider>
   );
 };

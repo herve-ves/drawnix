@@ -1,0 +1,150 @@
+.layer-move-button {
+  // Remove all custom styling - rely on .toolbar-button class
+  svg {
+    width: var(--xlg-icon-size);
+    height: var(--xlg-icon-size);
+    
+    rect[fill="white"] {
+      fill: var(--color-surface);
+    }
+  }
+}
+
+.layer-move-panel {
+  min-width: 200px;
+  max-width: 280px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+
+  &__header {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  &__title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+  }
+
+  &__list {
+    padding: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: #d1d5db;
+      border-radius: 3px;
+
+      &:hover {
+        background: #9ca3af;
+      }
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 8px 12px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      background: #f3f4f6;
+    }
+
+    &--current {
+      background: #eff6ff;
+      color: #2563eb;
+
+      &:hover {
+        background: #dbeafe;
+      }
+    }
+
+    &--locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &-name {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    &-badge {
+      font-size: 11px;
+      padding: 2px 6px;
+      background: #3b82f6;
+      color: white;
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .layer-move-panel {
+    background: #1f2937;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+    &__header {
+      border-bottom-color: #374151;
+    }
+
+    &__title {
+      color: #f3f4f6;
+    }
+
+    &__list {
+      &::-webkit-scrollbar-thumb {
+        background: #4b5563;
+
+        &:hover {
+          background: #6b7280;
+        }
+      }
+    }
+
+    &__item {
+      color: #e5e7eb;
+
+      &:hover:not(:disabled) {
+        background: #374151;
+      }
+
+      &--current {
+        background: #1e3a8a;
+        color: #60a5fa;
+
+        &:hover {
+          background: #1e40af;
+        }
+      }
+
+      &-badge {
+        background: #2563eb;
+      }
+    }
+  }
+}
