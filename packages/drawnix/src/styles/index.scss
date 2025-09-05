@@ -3,6 +3,7 @@
 @import './theme.scss';
 
 .drawnix {
+    --theme-menu-width: 100px;
     height: 100%;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Noto Sans', 'Noto Sans CJK SC', 'Microsoft Yahei', 'Hiragino Sans GB', Arial, sans-serif;
     .pencil-mode-toolbar {
@@ -57,6 +58,17 @@
             border-bottom-left-radius: 0 !important;
         }
     }
+    .top-right-tools {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        display: flex;
+        gap: 8px;
+        // ensure children flow inside container instead of absolute positioning
+        .zoom-toolbar, .theme-toolbar {
+            position: static;
+        }
+    }
     .app-toolbar {
         position: absolute;
         top: 24px;
@@ -80,23 +92,38 @@
         position: absolute;
         bottom: 24px;
         right: 24px;
+        width: var(--theme-menu-width);
         @include isMobile {
             display: none;
         }
-        select {
-            width: 100px;
-            background-color: var(--color-surface-secondary-container);
+        .theme-menu-trigger {
+            width: 100%;
+            // Fix vertical centering for text-only trigger
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             color: var(--color-on-surface);
             border-radius: var(--border-radius-sm);
-            padding: 4px 8px;
             cursor: pointer;
-            border: none;
-            outline: none;
+            // Remove vertical padding to avoid baseline shift
+            padding: 0 12px;
+            box-sizing: border-box;
+            background-color: var(--color-surface-secondary-container);
             font-size: 14px;
-            &:hover {
-                background-color: var(--color-surface-primary-container);
+            // Prevent font metrics from causing optical misalignment
+            line-height: 1;
+            &:hover, &.active {
+                --background: var(--color-surface-primary-container);
+                background-color: var(--background);
             }
         }
+    }
+
+    // Make theme dropdown menu equal width to trigger (portal-rendered)
+    .menu.theme-menu .menu-container {
+        width: var(--theme-menu-width);
+        box-sizing: border-box;
     }
     .drawnix-link, a {
         text-decoration: none;
@@ -146,4 +173,3 @@
         cursor: inherit !important;
     }
 }
-

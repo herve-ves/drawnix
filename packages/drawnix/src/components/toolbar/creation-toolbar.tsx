@@ -180,7 +180,7 @@ export const CreationToolbar = () => {
             return (
               <Popover
                 key={index}
-                open={freehandOpen || checkCurrentPointerIsFreehand(board)}
+                open={freehandOpen}
                 sideOffset={12}
                 onOpenChange={(open) => {
                   setFreehandOpen(open);
@@ -213,6 +213,8 @@ export const CreationToolbar = () => {
                       setLastFreehandButton(
                         FREEHANDS.find((button) => button.pointer === pointer)!
                       );
+                      // keep panel behavior consistent with others when selecting
+                      setFreehandOpen(false);
                     }}
                   ></FreehandPanel>
                 </PopoverContent>

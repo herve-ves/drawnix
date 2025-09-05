@@ -145,8 +145,10 @@ export const Drawnix: React.FC<DrawnixProps> = ({
               <LayerPanel />
               <AppToolbar></AppToolbar>
               <CreationToolbar></CreationToolbar>
-              <ZoomToolbar></ZoomToolbar>
-              <ThemeToolbar></ThemeToolbar>
+              <div className="top-right-tools">
+                <ThemeToolbar></ThemeToolbar>
+                <ZoomToolbar></ZoomToolbar>
+              </div>
               <PopupToolbar></PopupToolbar>
               <LinkPopup></LinkPopup>
               <ClosePencilToolbar></ClosePencilToolbar>
