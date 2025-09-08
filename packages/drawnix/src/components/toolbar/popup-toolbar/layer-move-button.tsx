@@ -129,7 +129,7 @@ export const LayerMoveButton: React.FC<LayerMoveButtonProps> = ({ board, title }
             <span className="layer-move-panel__title">Move to Layer</span>
           </div>
           <Stack.Col gap={4} className="layer-move-panel__list">
-            {layerState.layers.map((layer) => (
+            {[...layerState.layers].reverse().map((layer) => (
               <button
                 key={layer.id}
                 className={classNames('layer-move-panel__item', {

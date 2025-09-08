@@ -98,8 +98,8 @@ export const Drawnix: React.FC<DrawnixProps> = ({
     });
   };
 
+  // Ensure withLayers runs last so its visibility/lock guards wrap all hit-tests
   const plugins: PlaitPlugin[] = [
-    withLayers,
     withDraw,
     withGroup,
     withMind,
@@ -109,6 +109,7 @@ export const Drawnix: React.FC<DrawnixProps> = ({
     withFreehand,
     buildPencilPlugin(updateAppState),
     buildTextLinkPlugin(updateAppState),
+    withLayers,
   ];
 
   const containerRef = useRef<HTMLDivElement>(null);

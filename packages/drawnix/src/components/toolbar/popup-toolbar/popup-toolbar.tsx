@@ -54,8 +54,7 @@ export const PopupToolbar = () => {
   const movingOrDraggingRef = useRef(movingOrDragging);
   const open =
     selectedElements.length > 0 &&
-    !isSelectionMoving(board) &&
-    !selectedElements.some(PlaitDrawElement.isImage);
+    !isSelectionMoving(board);
   const { viewport, selection, children } = board;
   const { refs, floatingStyles } = useFloating({
     placement: 'right-start',

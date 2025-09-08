@@ -67,6 +67,17 @@ export const withLayers: PlaitPlugin = (board: PlaitBoard) => {
     const layer = layerBoard.layers.find(l => l.id === layerId);
     if (layer) {
       layer.visible = visible;
+      // If hiding a layer, clear selection that includes its elements
+      if (!visible) {
+        const selected = getSelectedElements(layerBoard);
+        const hasHiddenSelected = selected.some(el => {
+          const lid = (el as LayerElement).layerId || layerBoard.activeLayerId;
+          return lid === layerId;
+        });
+        if (hasHiddenSelected) {
+          Transforms.setSelection(layerBoard, null);
+        }
+      }
       layerBoard.onChange();
     }
   };
@@ -209,6 +220,9 @@ export const withLayers: PlaitPlugin = (board: PlaitBoard) => {
     rebuildLayersFromChildren(layerBoard);
     // Apply DOM visibility and pointer-events per layer
     applyLayerVisibility(layerBoard);
+    // Ensure SVG DOM stacking matches layer order so higher layers cover lower
+    // We bypass internal guards to avoid blocking moves due to lock checks
+    withBypass(layerBoard, () => applyZOrderFromLayers(layerBoard));
     onChange();
   };
 
@@ -385,7 +399,7 @@ function applyZOrderFromLayers(board: LayerBoard) {
   for (let i = 0; i < desired.length; i++) {
     const currentIndex = board.children.findIndex(c => c === desired[i]);
     if (currentIndex !== i) {
-      Transforms.moveNodes(board, { at: [currentIndex], to: [i] });
+      Transforms.moveNode(board, [currentIndex], [i]);
     }
   }
 }
