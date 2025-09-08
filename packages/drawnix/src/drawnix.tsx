@@ -41,6 +41,7 @@ import { useI18n, I18nProvider } from './i18n';
 import { LayerProvider } from './hooks/use-layers';
 import { LayerPanel } from './components/layer-panel/layer-panel';
 import { withLayers } from './plugins/with-layers';
+import { AiChatbot } from './components/chatbot/ai-chatbot';
 
 export type DrawnixProps = {
   value: PlaitElement[];
@@ -154,6 +155,7 @@ export const Drawnix: React.FC<DrawnixProps> = ({
               <ClosePencilToolbar></ClosePencilToolbar>
               <TTDDialog container={containerRef.current}></TTDDialog>
               <CleanConfirm container={containerRef.current}></CleanConfirm>
+              <AiChatbot />
             </Wrapper>
           </div>
         </DrawnixContext.Provider>

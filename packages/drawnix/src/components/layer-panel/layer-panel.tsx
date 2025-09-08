@@ -91,9 +91,9 @@ export const LayerPanel: React.FC = () => {
           onClick={() => setIsPanelOpen(!isPanelOpen)}
           aria-label="Toggle layer panel"
         >
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
             <path
-              d={isPanelOpen ? 'M12 8l-4 4-4-4' : 'M8 12l4-4 4 4'}
+              d={isPanelOpen ? 'M6 8 L 10 12 L 14 8' : 'M6 12 L 10 8 L 14 12'}
               stroke="currentColor"
               strokeWidth="2"
               strokeLinecap="round"
